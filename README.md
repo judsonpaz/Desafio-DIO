@@ -16,7 +16,9 @@ O ambiente foi virtualizado no **Oracle VM VirtualBox** utilizando uma rede isol
 | **Atacante** | Kali Linux | Auditoria e execução dos testes | `192.168.10.21` |
 | **Alvo** | Metasploitable 2 | Servidor vulnerável (FTP, Web/DVWA, SMB) | `192.168.10.18` |
 
-###  Reconhecimento Inicial (Nmap)
+
+##  Reconhecimento Inicial (Nmap)
+### Alcançando a Máquina Vulnerável no Metasploitable 2
 Antes de iniciar os testes de credenciais, foi realizada uma varredura de portas e serviços ativos no alvo: 
 
 ```bash
