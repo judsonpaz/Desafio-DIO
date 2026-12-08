@@ -35,7 +35,7 @@ usuarios.txt: Contém usuários padrão e comuns (msfadmin, admin, user, root, s
 comando: echo -e "user\nmsfadmin\nadmin\nroot" > users.txt
 
 senhas.txt: Contém senhas fracas e padrões (msfadmin, admin, 123456, password, toor).
-echo -e "123456\npassword\nqwerty\nmsfadmin" > users.txt
+echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 
 **Cenários de Ataque Executados**
 1. Força Bruta no Serviço FTP
