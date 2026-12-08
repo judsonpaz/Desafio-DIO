@@ -20,4 +20,4 @@ O ambiente foi virtualizado no **Oracle VM VirtualBox** utilizando uma rede isol
 Antes de iniciar os testes de credenciais, foi realizada uma varredura de portas e serviços ativos no alvo:
 
 ```bash
-nmap -sV -p 21,80,139,445 192.168.56.102
+nmap -sV -p 21,80,139,445 192.168.10.18
