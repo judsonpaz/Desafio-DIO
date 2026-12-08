@@ -136,3 +136,57 @@ Senha: password
 
 Nota Técnica (Falsos Positivos): Na saída do terminal, o Medusa exibiu alertas WARNING: Invalid method: PAGE / FORM / FAIL (devido à sintaxe esperada pelo módulo web-form em versões mais recentes do Medusa em contraste com o módulo http genérico). Como resultado, o módulo http validou apenas o código de status HTTP retornado pelo servidor (como o redirecionamento 302 observado na captura de rede), marcando várias combinações como [SUCCESS]. A validação manual no navegador confirmou que admin : password era a credencial legítima, concedendo acesso (You have logged in as 'admin' | Você fez login como 'admin' ).
 
+### Enumeração e Password Spraying em SMB
+O protocolo **SMB (Server Message Block)** é amplamente utilizado em redes corporativas para compartilhamento de arquivos e impressoras. Diferente do ataque de força bruta tradicional (que testa várias senhas contra um único usuário), aqui aplicamos o **Password Spraying** — técnica que testa uma única senha comum contra uma lista de vários usuários para evitar o bloqueio de contas (*Account Lockout*).
+
+#### Passo 1: Reconhecimento e Enumeração de Usuários
+Em ambientes corporativos, testar várias senhas para um único usuário bloqueia a conta rapidamente. A técnica de Password Spraying contorna isso testando uma única senha comum contra vários usuários de uma vez.
+
+`enum4linux -a 192.168.10.18 | tee enum4_output.txt`  (grava a saída do comando em um arquivo)
+
+Depois de rodar esse comando, podemos abrir o arquivo txt com outro comando:
+`less enum4_output.txt`
+
+### Resultado da enumeração:
+
+A ferramenta identificou usuários válidos do sistema (como msfadmin, user, service, postgres, root), que foram salvos no arquivo `smb_users.txt` criado com comando `echo -e "user\nmsfadmin\nservice" > smb_users.txt
+
+#### Passo 2: Execução do Password Spraying com Medusa
+Com a lista de usuários reais pronta, criamos agora a lista de senhas spray com comando `echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt`, após criar executamos o Medusa utilizando o módulo smbnt para testar senhas padrão em todas as contas simultaneamente.
+
+### Comando utilizado:
+`medusa -h 192.168.10.18 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T50`
+
+-h: IP do servidor alvo (Metasploitable 2).
+
+-U: Wordlist contendo os usuários enumerados na etapa anterior.
+
+-P: Senhas a serem testadas contra todos os usuários da lista.
+
+-M smbnt: Módulo do Medusa para autenticação em serviços SMB/Windows.
+
+-t 2: Executa 4 threads paralelas.
+
+-T 50: Até 50 hosts em paralelo
+
+### Validação de Acesso aos Compartilhamentos
+Após o Medusa retornar [SUCCESS] para a conta msfadmin, validamos o acesso listando os diretórios compartilhados e conectando a um deles com o smbclient com comando:
+`smbclient -L //192.168.10.18 -U msfadmin`
+
+## Recomendações de Mitigação e Defesa
+Com base nas vulnerabilidades exploradas, as seguintes contramedidas devem ser aplicadas em ambientes de produção:
+
+Política de Senhas Fortes: Exigir senhas complexas (mínimo de 12 caracteres, combinando letras maiúsculas, minúsculas, números e símbolos) e bloquear senhas comuns ou vazadas.
+
+Bloqueio de Conta (Account Lockout) e Rate Limiting: Configurar o bloqueio temporário após um número limite de tentativas falhas (ex.: 5 tentativas) e aplicar atrasos progressivos (throttling) nas respostas de autenticação.
+
+Autenticação Multifator (MFA): Implementar MFA em serviços web, VPNs e acessos administrativos, tornando credenciais comprometidas insuficientes para o acesso.
+
+Substituição de Protocolos Inseguros: Desativar o FTP tradicional em favor de SFTP ou FTPS, que garantem criptografia em trânsito.
+
+Monitoramento e Prevenção de Intrusão (IDS/IPS): Utilizar ferramentas como Fail2Ban para banir automaticamente endereços IP que apresentem comportamento anômalo de múltiplas falhas de login nos logs.
+
+Hardening de SMB: Desabilitar versões obsoletas do protocolo (SMBv1), restringir a enumeração anônima de usuários e limitar o acesso às portas 139/445 apenas às sub-redes autorizadas via firewall.
+
+### Conclusão e Aprendizados
+A prática demonstrou na prática como serviços mal configurados e senhas previsíveis expõem sistemas inteiros ao comprometimento. Além do domínio técnico das ferramentas de auditoria (Nmap, Medusa, Enum4linux), o exercício reforçou a importância da defesa em profundidade e do monitoramento contínuo de logs.
