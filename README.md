@@ -1,6 +1,6 @@
 # Simulação de Ataques de Força Bruta e Mitigação com Kali Linux e Medusa
 
-> **Aviso Legal:** Este projeto foi desenvolvido exclusivamente para fins educacionais e de auditoria de segurança em um ambiente de laboratório isolado e controlado. Nenhuma técnica aqui descrita deve ser utilizada contra sistemas sem autorização explícita.
+> **Aviso Legal:** Este projeto foi desenvolvido exclusivamente para fins educacionais e de auditoria de segurança em um ambiente de laboratório isolado e controlado, nenhuma técnica aqui descrita deve ser utilizada contra sistemas sem autorização explícita.
 
 ## Sobre o Projeto
 Este repositório documenta o desafio prático proposto pela **DIO (Digital Innovation One)** com o objetivo de explorar, simular e documentar ataques de força bruta (*Brute Force*) e *Password Spraying* utilizando a ferramenta **Medusa** no **Kali Linux** contra ambientes intencionalmente vulneráveis (**Metasploitable 2** e **DVWA**), além de propor medidas efetivas de defesa e mitigação.
