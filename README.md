@@ -1,7 +1,7 @@
 # Desafio DIO
 # Simulação de Ataques de Força Bruta e Mitigação com Kali Linux e Medusa
 
-> **Aviso Legal (Disclaimer):** Este projeto foi desenvolvido exclusivamente para fins educacionais e de auditoria de segurança em um ambiente de laboratório isolado e controlado. Nenhuma técnica aqui descrita deve ser utilizada contra sistemas sem autorização explícita.
+> **Aviso Legal:** Este projeto foi desenvolvido exclusivamente para fins educacionais e de auditoria de segurança em um ambiente de laboratório isolado e controlado. Nenhuma técnica aqui descrita deve ser utilizada contra sistemas sem autorização explícita.
 
 ## Sobre o Projeto
 Este repositório documenta o desafio prático proposto pela **DIO (Digital Innovation One)** com o objetivo de explorar, simular e documentar ataques de força bruta (*Brute Force*) e *Password Spraying* utilizando a ferramenta **Medusa** no **Kali Linux** contra ambientes intencionalmente vulneráveis (**Metasploitable 2** e **DVWA**), além de propor medidas efetivas de defesa e mitigação.
@@ -14,8 +14,8 @@ O ambiente foi virtualizado no **Oracle VM VirtualBox** utilizando uma rede isol
 
 | Máquina Virtual | Sistema Operacional | Papel no Cenário | Endereço IP (Exemplo) |
 | :--- | :--- | :--- | :--- |
-| **Atacante** | Kali Linux | Auditoria e execução dos testes | `192.168.56.101` |
-| **Alvo** | Metasploitable 2 | Servidor vulnerável (FTP, Web/DVWA, SMB) | `192.168.56.102` |
+| **Atacante** | Kali Linux | Auditoria e execução dos testes | `192.168.10.21` |
+| **Alvo** | Metasploitable 2 | Servidor vulnerável (FTP, Web/DVWA, SMB) | `192.168.10.18` |
 
 ###  Reconhecimento Inicial (Nmap)
 Antes de iniciar os testes de credenciais, foi realizada uma varredura de portas e serviços ativos no alvo:
