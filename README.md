@@ -1,13 +1,3 @@
-├── README.md                 # Documentação principal (template abaixo)
-├── wordlists/
-│   ├── usuarios.txt          # Wordlist customizada de usuários
-│   └── senhas.txt            # Wordlist customizada de senhas
-└── images/                   # Pasta para os prints das execuções (opcional, mas recomendada)
-    ├── 01-nmap-scan.png
-    ├── 02-medusa-ftp.png
-    ├── 03-medusa-dvwa.png
-    └── 04-medusa-smb.png
-
 # Simulação de Ataques de Força Bruta e Mitigação com Kali Linux e Medusa
 
 > **Aviso Legal:** Este projeto foi desenvolvido exclusivamente para fins educacionais e de auditoria de segurança em um ambiente de laboratório isolado e controlado. Nenhuma técnica aqui descrita deve ser utilizada contra sistemas sem autorização explícita.
