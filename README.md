@@ -21,3 +21,23 @@ Antes de iniciar os testes de credenciais, foi realizada uma varredura de portas
 
 ```bash
 nmap -sV -p 21,80,139,445 192.168.10.18
+
+Porta 21/tcp: vsftpd 2.3.4 (FTP)
+
+Porta 80/tcp: Apache httpd (Hospedando o DVWA)
+
+Portas 139/445/tcp: Samba smbd (SMB)
+
+**Criação das Wordlists**
+Para otimizar o tempo de execução no laboratório, foram criadas listas personalizadas na pasta /wordlists:
+
+usuarios.txt: Contém usuários padrão e comuns (msfadmin, admin, user, root, service).
+
+senhas.txt: Contém senhas fracas e padrões (msfadmin, admin, 123456, password, toor).
+
+**Cenários de Ataque Executados**
+1. Força Bruta no Serviço FTP
+O protocolo FTP transmite dados em texto claro e, quando mal configurado, permite múltiplas tentativas consecutivas de autenticação sem bloqueio.
+
+Comando utilizado:
+medusa -h 192.168.56.102 -U wordlists/usuarios.txt -P wordlists/senhas.txt -M ftp -t 4
