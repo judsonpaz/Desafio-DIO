@@ -1,5 +1,5 @@
-# Simulação de Ataques de Força Bruta e Mitigação com Kali Linux e Medusa
 # Desafio DIO
+# Simulação de Ataques de Força Bruta e Mitigação com Kali Linux e Medusa
 
 > **Aviso Legal (Disclaimer):** Este projeto foi desenvolvido exclusivamente para fins educacionais e de auditoria de segurança em um ambiente de laboratório isolado e controlado. Nenhuma técnica aqui descrita deve ser utilizada contra sistemas sem autorização explícita.
 
