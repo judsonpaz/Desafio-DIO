@@ -225,4 +225,4 @@ Com base nas vulnerabilidades exploradas, as seguintes contramedidas devem ser a
 - Hardening de SMB: Desabilitar versões obsoletas do protocolo (SMBv1), restringir a enumeração anônima de usuários e limitar o acesso às portas 139/445 apenas às sub-redes autorizadas via firewall.
 
 # Conclusão e Aprendizados
-A prática demonstrou na prática como serviços mal configurados e senhas previsíveis expõem sistemas inteiros ao comprometimento. Além do domínio técnico das ferramentas de auditoria (Nmap, Medusa, Enum4linux), o exercício reforçou a importância da defesa em profundidade e do monitoramento contínuo de logs.
+A prática demonstrou como serviços mal configurados e senhas previsíveis expõem sistemas inteiros ao comprometimento. Além do domínio técnico das ferramentas de auditoria (Nmap, Medusa, Enum4linux), o exercício reforçou a importância da defesa em profundidade e do monitoramento contínuo de logs.
