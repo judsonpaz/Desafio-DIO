@@ -176,17 +176,17 @@ Após o Medusa retornar [SUCCESS] para a conta msfadmin, validamos o acesso list
 ## Recomendações de Mitigação e Defesa
 Com base nas vulnerabilidades exploradas, as seguintes contramedidas devem ser aplicadas em ambientes de produção:
 
-Política de Senhas Fortes: Exigir senhas complexas (mínimo de 12 caracteres, combinando letras maiúsculas, minúsculas, números e símbolos) e bloquear senhas comuns ou vazadas.
+- Política de Senhas Fortes: Exigir senhas complexas (mínimo de 12 caracteres, combinando letras maiúsculas, minúsculas, números e símbolos) e bloquear senhas comuns ou vazadas.
 
-Bloqueio de Conta (Account Lockout) e Rate Limiting: Configurar o bloqueio temporário após um número limite de tentativas falhas (ex.: 5 tentativas) e aplicar atrasos progressivos (throttling) nas respostas de autenticação.
+- Bloqueio de Conta (Account Lockout) e Rate Limiting: Configurar o bloqueio temporário após um número limite de tentativas falhas (ex.: 5 tentativas) e aplicar atrasos progressivos (throttling) nas respostas de autenticação.
 
-Autenticação Multifator (MFA): Implementar MFA em serviços web, VPNs e acessos administrativos, tornando credenciais comprometidas insuficientes para o acesso.
+- Autenticação Multifator (MFA): Implementar MFA em serviços web, VPNs e acessos administrativos, tornando credenciais comprometidas insuficientes para o acesso.
 
-Substituição de Protocolos Inseguros: Desativar o FTP tradicional em favor de SFTP ou FTPS, que garantem criptografia em trânsito.
+- Substituição de Protocolos Inseguros: Desativar o FTP tradicional em favor de SFTP ou FTPS, que garantem criptografia em trânsito.
 
-Monitoramento e Prevenção de Intrusão (IDS/IPS): Utilizar ferramentas como Fail2Ban para banir automaticamente endereços IP que apresentem comportamento anômalo de múltiplas falhas de login nos logs.
+- Monitoramento e Prevenção de Intrusão (IDS/IPS): Utilizar ferramentas como Fail2Ban para banir automaticamente endereços IP que apresentem comportamento anômalo de múltiplas falhas de login nos logs.
 
-Hardening de SMB: Desabilitar versões obsoletas do protocolo (SMBv1), restringir a enumeração anônima de usuários e limitar o acesso às portas 139/445 apenas às sub-redes autorizadas via firewall.
+- Hardening de SMB: Desabilitar versões obsoletas do protocolo (SMBv1), restringir a enumeração anônima de usuários e limitar o acesso às portas 139/445 apenas às sub-redes autorizadas via firewall.
 
 ### Conclusão e Aprendizados
 A prática demonstrou na prática como serviços mal configurados e senhas previsíveis expõem sistemas inteiros ao comprometimento. Além do domínio técnico das ferramentas de auditoria (Nmap, Medusa, Enum4linux), o exercício reforçou a importância da defesa em profundidade e do monitoramento contínuo de logs.
