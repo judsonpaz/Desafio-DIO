@@ -32,6 +32,8 @@ Porta 80/tcp: Apache httpd (Hospedando o DVWA)
 
 Portas 139/445/tcp: Samba smbd (SMB)
 ```
+<img width="1366" height="768" alt="NMAP" src="https://github.com/user-attachments/assets/3f4b08d5-d8a1-4a91-8919-7527a50cda94" />
+
 
 # Criação das Wordlists
 
@@ -52,6 +54,7 @@ Contém senhas fracas e padrões (msfadmin, admin, 123456, password, toor)
 ```bash
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 ```
+
 # Cenários de Ataque Executados
 Força Bruta no Serviço FTP
 O protocolo FTP transmite dados em texto claro e, quando mal configurado, permite múltiplas tentativas consecutivas de autenticação sem bloqueio.
@@ -60,6 +63,10 @@ Comando utilizado:
 ```bash
 medusa -h 192.168.10.18 -U users.txt -P pass.txt -M ftp -t 4
 ```
+
+<img width="1366" height="768" alt="Wordlists" src="https://github.com/user-attachments/assets/408f9d82-4301-432f-9ca1-ff3ae59eb631" />
+
+<img width="1366" height="768" alt="msfadmin" src="https://github.com/user-attachments/assets/c4e98cd2-347b-4d71-99b9-e7a3d72c5735" />
 
 -h: IP do host alvo.
 
@@ -76,6 +83,7 @@ comando:
 
 `ftp 192.168.10.18`
 
+<img width="1366" height="768" alt="Validacao ftp" src="https://github.com/user-attachments/assets/74f62479-7861-4200-91f9-e496a84ea425" />
 
 
 # Automação de Testes de Força Bruta em Formulário Web (DVWA)
@@ -96,6 +104,11 @@ Antes de automatizar os testes, foi necessário entender como o formulário de l
 
 ---
 
+<img width="888" height="768" alt="desenvolverdor aberto" src="https://github.com/user-attachments/assets/5afcd859-16b4-4fae-93e6-816a9b39776b" />
+
+<img width="1366" height="768" alt="Failed" src="https://github.com/user-attachments/assets/cf7f7340-21fc-4893-8952-039494629bda" />
+
+
 ### Criação das Wordlists Personalizadas
 No terminal do Kali Linux, foram geradas duas listas simples contendo possíveis usuários e senhas para o teste:
 
@@ -111,6 +124,10 @@ Com o endpoint, os parâmetros do formulário e a condição de falha mapeados, 
 ```bash
 medusa -h 192.168.10.18 -U users.txt -P pass.txt -M http -m PAGE:'/dvwa/login.php' -m FORM:'username=^USER^&password=^PASS^&Login=Login' -m 'FAIL=Login failed' -t 6
 ```
+
+<img width="1366" height="768" alt="comando e List DVWA" src="https://github.com/user-attachments/assets/aa112242-9b7a-486f-8bbe-85fd0a6bf5a2" />
+
+
 ## Detalhamento das flags utilizadas
 
 -h: Endereço IP do servidor alvo (192.168.10.18).
@@ -135,6 +152,11 @@ Usuário: admin
 Senha: password
 
 Nota Técnica (Falsos Positivos): Na saída do terminal, o Medusa exibiu alertas WARNING: Invalid method: PAGE / FORM / FAIL (devido à sintaxe esperada pelo módulo web-form em versões mais recentes do Medusa em contraste com o módulo http genérico). Como resultado, o módulo http validou apenas o código de status HTTP retornado pelo servidor (como o redirecionamento 302 observado na captura de rede), marcando várias combinações como [SUCCESS]. A validação manual no navegador confirmou que admin : password era a credencial legítima, concedendo acesso (You have logged in as 'admin' | Você fez login como 'admin' ).
+
+<img width="1366" height="768" alt="Senha login php" src="https://github.com/user-attachments/assets/0b1c4f0e-670a-4201-88de-2d721ca855ca" />
+
+<img width="1366" height="768" alt="sucesso  login" src="https://github.com/user-attachments/assets/6a963c00-c9a0-4406-ae88-65cf946ccb21" />
+
 
 ### Enumeração e Password Spraying em SMB
 O protocolo **SMB (Server Message Block)** é amplamente utilizado em redes corporativas para compartilhamento de arquivos e impressoras. Diferente do ataque de força bruta tradicional (que testa várias senhas contra um único usuário), aqui aplicamos o **Password Spraying** — técnica que testa uma única senha comum contra uma lista de vários usuários para evitar o bloqueio de contas (*Account Lockout*).
