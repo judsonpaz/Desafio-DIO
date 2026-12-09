@@ -158,7 +158,7 @@ Nota Técnica (Falsos Positivos): Na saída do terminal, o Medusa exibiu alertas
 <img width="1366" height="768" alt="sucesso  login" src="https://github.com/user-attachments/assets/6a963c00-c9a0-4406-ae88-65cf946ccb21" />
 
 
-### Enumeração e Password Spraying em SMB
+## Enumeração e Password Spraying em SMB
 O protocolo **SMB (Server Message Block)** é amplamente utilizado em redes corporativas para compartilhamento de arquivos e impressoras. Diferente do ataque de força bruta tradicional (que testa várias senhas contra um único usuário), aqui aplicamos o **Password Spraying** — técnica que testa uma única senha comum contra uma lista de vários usuários para evitar o bloqueio de contas (*Account Lockout*).
 
 #### Passo 1: Reconhecimento e Enumeração de Usuários
@@ -179,6 +179,17 @@ Com a lista de usuários reais pronta, criamos agora a lista de senhas spray com
 ### Comando utilizado:
 `medusa -h 192.168.10.18 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T50`
 
+<img width="1366" height="768" alt="enun linux" src="https://github.com/user-attachments/assets/0560ab81-e953-48cf-9c7c-13dc91fe1270" />
+
+<img width="1366" height="768" alt="Enun4" src="https://github.com/user-attachments/assets/a874da22-6b15-440f-afce-e0ace877d209" />
+
+<img width="1366" height="768" alt="usuários spray" src="https://github.com/user-attachments/assets/798760e7-66b4-439d-8e55-7a87ca039065" />
+
+<img width="1366" height="743" alt="senha spray" src="https://github.com/user-attachments/assets/2ca9d232-41bd-434f-8839-3dfe8197815e" />
+
+
+
+
 -h: IP do servidor alvo (Metasploitable 2).
 
 -U: Wordlist contendo os usuários enumerados na etapa anterior.
@@ -194,6 +205,9 @@ Com a lista de usuários reais pronta, criamos agora a lista de senhas spray com
 ### Validação de Acesso aos Compartilhamentos
 Após o Medusa retornar [SUCCESS] para a conta msfadmin, validamos o acesso listando os diretórios compartilhados e conectando a um deles com o smbclient com comando:
 `smbclient -L //192.168.10.18 -U msfadmin`
+
+<img width="1366" height="768" alt="smb" src="https://github.com/user-attachments/assets/50caa08e-d863-430c-979f-6c62319f3a8d" />
+
 
 ## Recomendações de Mitigação e Defesa
 Com base nas vulnerabilidades exploradas, as seguintes contramedidas devem ser aplicadas em ambientes de produção:
