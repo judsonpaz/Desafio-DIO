@@ -17,8 +17,8 @@ O ambiente foi virtualizado no **Oracle VM VirtualBox** utilizando uma rede isol
 | **Alvo** | Metasploitable 2 | Servidor vulnerável (FTP, Web/DVWA, SMB) | `192.168.10.18` |
 
 
-##  Reconhecimento Inicial (Nmap)
-### Alcançando a Máquina Vulnerável no Metasploitable 2
+#  Reconhecimento Inicial (Nmap)
+## Alcançando a Máquina Vulnerável no Metasploitable 2
 Antes de iniciar os testes de credenciais, foi realizada uma varredura de portas e serviços ativos no alvo: 
 
 ```bash
@@ -35,7 +35,7 @@ Portas 139/445/tcp: Samba smbd (SMB)
 <img width="1366" height="768" alt="NMAP" src="https://github.com/user-attachments/assets/3f4b08d5-d8a1-4a91-8919-7527a50cda94" />
 
 
-# Criação das Wordlists
+### Criação das Wordlists
 
 Para otimizar o tempo de execução no laboratório, foram criadas listas personalizadas na pasta /wordlists:
 ```bash
@@ -55,7 +55,7 @@ Contém senhas fracas e padrões (msfadmin, admin, 123456, password, toor)
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 ```
 
-# Cenários de Ataque Executados
+### Cenários de Ataque Executados
 Força Bruta no Serviço FTP
 O protocolo FTP transmite dados em texto claro e, quando mal configurado, permite múltiplas tentativas consecutivas de autenticação sem bloqueio.
 
@@ -76,7 +76,7 @@ medusa -h 192.168.10.18 -U users.txt -P pass.txt -M ftp -t 4
 
 -t 4: Define 4 threads simultâneas para agilizar o teste
 
-# Validação:
+### Validação:
 
 Após identificar a credencial válida **(msfadmin:msfadmin)**, o acesso foi validado conectando-se diretamente via cliente FTP:
 comando: 
@@ -128,7 +128,7 @@ medusa -h 192.168.10.18 -U users.txt -P pass.txt -M http -m PAGE:'/dvwa/login.ph
 <img width="1366" height="768" alt="comando e List DVWA" src="https://github.com/user-attachments/assets/aa112242-9b7a-486f-8bbe-85fd0a6bf5a2" />
 
 
-## Detalhamento das flags utilizadas
+### Detalhamento das flags utilizadas
 
 -h: Endereço IP do servidor alvo (192.168.10.18).
 
@@ -144,7 +144,7 @@ medusa -h 192.168.10.18 -U users.txt -P pass.txt -M http -m PAGE:'/dvwa/login.ph
 
 -t 6: Número de threads simultâneas para acelerar os testes.
 
-## Análise dos Resultados e Validação
+### Análise dos Resultados e Validação
 Durante a execução, o Medusa identificou a combinação válida entre os testes realizados:
 
 Usuário: admin
@@ -158,10 +158,10 @@ Nota Técnica (Falsos Positivos): Na saída do terminal, o Medusa exibiu alertas
 <img width="1366" height="768" alt="sucesso  login" src="https://github.com/user-attachments/assets/6a963c00-c9a0-4406-ae88-65cf946ccb21" />
 
 
-## Enumeração e Password Spraying em SMB
+# Enumeração e Password Spraying em SMB
 O protocolo **SMB (Server Message Block)** é amplamente utilizado em redes corporativas para compartilhamento de arquivos e impressoras. Diferente do ataque de força bruta tradicional (que testa várias senhas contra um único usuário), aqui aplicamos o **Password Spraying** — técnica que testa uma única senha comum contra uma lista de vários usuários para evitar o bloqueio de contas (*Account Lockout*).
 
-#### Passo 1: Reconhecimento e Enumeração de Usuários
+### Passo 1: Reconhecimento e Enumeração de Usuários
 Em ambientes corporativos, testar várias senhas para um único usuário bloqueia a conta rapidamente. A técnica de Password Spraying contorna isso testando uma única senha comum contra vários usuários de uma vez.
 
 `enum4linux -a 192.168.10.18 | tee enum4_output.txt`  (grava a saída do comando em um arquivo)
@@ -173,7 +173,7 @@ Depois de rodar esse comando, podemos abrir o arquivo txt com outro comando:
 
 A ferramenta identificou usuários válidos do sistema (como msfadmin, user, service, postgres, root), que foram salvos no arquivo `smb_users.txt` criado com comando `echo -e "user\nmsfadmin\nservice" > smb_users.txt
 
-#### Passo 2: Execução do Password Spraying com Medusa
+### Passo 2: Execução do Password Spraying com Medusa
 Com a lista de usuários reais pronta, criamos agora a lista de senhas spray com comando `echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt`, após criar executamos o Medusa utilizando o módulo smbnt para testar senhas padrão em todas as contas simultaneamente.
 
 ### Comando utilizado:
@@ -209,7 +209,7 @@ Após o Medusa retornar [SUCCESS] para a conta msfadmin, validamos o acesso list
 <img width="1366" height="768" alt="smb" src="https://github.com/user-attachments/assets/50caa08e-d863-430c-979f-6c62319f3a8d" />
 
 
-## Recomendações de Mitigação e Defesa
+# Recomendações de Mitigação e Defesa
 Com base nas vulnerabilidades exploradas, as seguintes contramedidas devem ser aplicadas em ambientes de produção:
 
 - Política de Senhas Fortes: Exigir senhas complexas (mínimo de 12 caracteres, combinando letras maiúsculas, minúsculas, números e símbolos) e bloquear senhas comuns ou vazadas.
@@ -224,5 +224,5 @@ Com base nas vulnerabilidades exploradas, as seguintes contramedidas devem ser a
 
 - Hardening de SMB: Desabilitar versões obsoletas do protocolo (SMBv1), restringir a enumeração anônima de usuários e limitar o acesso às portas 139/445 apenas às sub-redes autorizadas via firewall.
 
-### Conclusão e Aprendizados
+# Conclusão e Aprendizados
 A prática demonstrou na prática como serviços mal configurados e senhas previsíveis expõem sistemas inteiros ao comprometimento. Além do domínio técnico das ferramentas de auditoria (Nmap, Medusa, Enum4linux), o exercício reforçou a importância da defesa em profundidade e do monitoramento contínuo de logs.
